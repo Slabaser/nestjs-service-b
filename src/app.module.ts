@@ -9,11 +9,14 @@ import { ClientsModule, Transport } from '@nestjs/microservices';
       {
         name: 'MATH_SERVICE',
 
-        transport: Transport.TCP,
+        transport: Transport.RMQ,
 
         options: {
-          host: 'localhost',
-          port: 3001,
+          urls: ['amqp://guest:guest@localhost:5672'],
+          queue: 'math_queue',
+          queueOptions: {
+            durable: false,
+          },
         },
       },
     ]),
